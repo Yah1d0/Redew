@@ -10,7 +10,7 @@ import { Camera2D } from 'lib/scenes/Camera2D';
 import { GridMap } from 'lib/scenes/gui/GridMap';
 import { SystemInfo } from 'lib/scenes/gui/SystemInfo';
 
-import { touches, viewport } from '@/init';
+import { keyboard, touches, viewport } from '@/init';
 
 import { AudioContorller } from 'lib/AudioController';
 export const audioContorller = new AudioContorller();
@@ -96,6 +96,15 @@ export class MainScene extends Control {
 	}
 
 	protected override _process(this: MainScene, dt: number): void {
+		// TEST KEYBOARD
+		const w = keyboard.keys.get('KeyW');
+		if(w?.isDown()) this.$camera.position.y -= 120 * dt / 1000;
+		const s = keyboard.keys.get('KeyS');
+		if(s?.isDown()) this.$camera.position.y += 120 * dt / 1000;
+		const a = keyboard.keys.get('KeyA');
+		if(a?.isDown()) this.$camera.position.x -= 120 * dt / 1000;
+		const d = keyboard.keys.get('KeyD');
+		if(d?.isDown()) this.$camera.position.x += 120 * dt / 1000;
 	}
 
 	protected override _draw({ ctx }: Viewport): void {

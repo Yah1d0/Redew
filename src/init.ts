@@ -2,6 +2,7 @@ import { MainLoop } from 'ver/MainLoop';
 import { Viewport } from 'ver/Viewport';
 import { CanvasLayers } from 'ver/CanvasLayers';
 import { TouchesController } from 'ver/TouchesController';
+import { KeyboardController } from 'lib/KeyboradController';
 
 
 export const mainloop = new MainLoop();
@@ -17,7 +18,7 @@ export const touches = new TouchesController().init(GUIElement, e => {
 	}
 	return true;
 });
-
+export const keyboard = new KeyboardController().init(window);
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 window.ondblclick = () => app.requestFullscreen();

@@ -6,7 +6,7 @@ import { RenderSystem } from 'lib/scenes/CanvasItem';
 import { ControllersSystem } from 'lib/scenes/Control';
 
 import { AnimationManager } from '@/animations';
-import { canvas, mainloop, touches, viewport } from '@/init';
+import { canvas, keyboard, mainloop, touches, viewport } from '@/init';
 
 import { MainScene } from '@/scenes/MainScene';
 import { EventAsFunction, FunctionIsEvent } from 'ver/events';
@@ -23,6 +23,7 @@ export const init: FunctionIsEvent<null, [], () => Promise<void>> = new Function
 		render(viewport);
 		canvas.render();
 		touches.nullify(dt);
+		keyboard.nullify(dt);
 	}, 0);
 
 	mainloop.start();
